@@ -1,0 +1,12 @@
+# Build output
+dfltd
+backend/*.o
+
+# Local runtime files
+server.log
+server.pid
+data/*.bak
+
+# Editor / OS noise
+.DS_Store
+*.swp
