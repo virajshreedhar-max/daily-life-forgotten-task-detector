@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DLFTD — Daily Life Forgotten Task Detector</title>
+<meta name="description" content="A local desktop task workspace that detects the daily activities you keep forgetting." />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- ---------------------------------------------------------------- -->
+<!-- Sign in                                                          -->
+<!-- ---------------------------------------------------------------- -->
+<div id="auth-screen" class="auth">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4L19 7"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong>DLFTD</strong>
+        <span>Daily Life Forgotten Task Detector</span>
+      </div>
+    </div>
+    <p class="auth-lead">Find the tasks you keep forgetting — and fix the pattern.</p>
+
+    <form id="login-form" class="auth-form">
+      <div class="field">
+        <label for="login-user">Username</label>
+        <input id="login-user" name="username" value="student" autocomplete="username" spellcheck="false" required />
+      </div>
+      <div class="field">
+        <label for="login-pass">Password</label>
+        <input id="login-pass" name="password" type="password" value="task123" autocomplete="current-password" required />
+      </div>
+      <p class="auth-error" id="login-error" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit" id="login-btn">Sign in</button>
+    </form>
+
+    <div class="auth-foot">
+      <span>Local account <code>student</code> / <code>task123</code></span>
+      <span>Password stored only as a salted SHA-256 hash.</span>
+    </div>
+  </div>
+  <p class="auth-credit">C core &middot; local HTTP backend &middot; binary file storage</p>
+</div>
+
+<!-- ---------------------------------------------------------------- -->
+<!-- Application                                                      -->
+<!-- ---------------------------------------------------------------- -->
+<div id="app-shell" class="shell" hidden>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4L19 7"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong>DLFTD</strong>
+        <span>Forgotten task detector</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Primary">
+      <p class="nav-label">Workspace</p>
+      <button class="nav-item" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.4 1.4L8 5.2M4 12l1.4 1.4L8 11.2M4 18l1.4 1.4L8 17.2"/></svg>
+        <span>My Tasks</span>
+      </button>
+      <button class="nav-item" data-page="add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg>
+        <span>Add New Task</span>
+      </button>
+      <button class="nav-item" data-page="missed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5l8 14H4z"/><path d="M12 10v4M12 16.4v.2"/></svg>
+        <span>Missed Tasks</span>
+      </button>
+
+      <p class="nav-label">Insights</p>
+      <button class="nav-item" data-page="patterns">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5l4.5-5 3.5 3 4-6.5 4 4"/><path d="M4 20h16"/></svg>
+        <span>Forgotten Patterns</span>
+      </button>
+      <button class="nav-item" data-page="priority">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13M10 20V7M16 20v-4M22 20V4"/><path d="M2.5 20h19"/></svg>
+        <span>Priority Analysis</span>
+      </button>
+      <button class="nav-item" data-page="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span>Reports</span>
+      </button>
+
+      <p class="nav-label">System</p>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="profile">
+        <span class="avatar" id="side-avatar">AS</span>
+        <div class="profile-text">
+          <strong id="side-name">Aarav Sharma</strong>
+          <span id="side-role">MCA Student</span>
+        </div>
+      </div>
+      <div class="side-meta">
+        <span id="side-version">v1.0.0</span>
+        <span class="dot"></span>
+        <span>C backend</span>
+      </div>
+      <button class="btn btn-ghost btn-sm btn-block" id="logout-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2"/><path d="M10 12h10M17 9l3 3-3 3"/></svg>
+        <span>Log out</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="date-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg>
+          <span id="topbar-date">Loading…</span>
+        </span>
+      </div>
+      <div class="topbar-right">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <input id="global-search" type="search" placeholder="Search tasks" aria-label="Search tasks" spellcheck="false" />
+        </div>
+        <button class="icon-btn" id="bell-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 19a2 2 0 0 0 3 0"/></svg>
+          <span class="badge" id="bell-badge" hidden>0</span>
+        </button>
+        <button class="profile-btn" id="profile-btn" aria-label="Account menu">
+          <span class="avatar" id="top-avatar">AS</span>
+          <span class="profile-name" id="top-name">Aarav Sharma</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>
+        </button>
+        <div class="menu" id="profile-menu" hidden>
+          <div class="menu-head">
+            <span class="avatar" id="menu-avatar">AS</span>
+            <div><strong id="menu-name">Aarav Sharma</strong><span id="menu-role">MCA Student</span></div>
+          </div>
+          <button class="menu-item" data-menu="settings">Account settings</button>
+          <button class="menu-item" data-menu="logout">Log out</button>
+        </div>
+      </div>
+      <div class="notif-panel" id="notif-panel" hidden></div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
