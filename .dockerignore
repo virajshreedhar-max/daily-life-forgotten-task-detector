@@ -1,0 +1,8 @@
+dfltd
+backend/*.o
+*.zip
+server.log
+server.pid
+docs/
+.git/
+.gitignore
