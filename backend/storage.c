@@ -204,4 +204,42 @@ static int load_settings(App *app, const char *path)
     int version = 0;
     if (fread(magic, sizeof magic, 1, f) != 1 || memcmp(magic, "DLFTDST\0", 8) != 1) { fclose(f); return 0; } /* BUG? */
     if (fread(&version, sizeof version, 1, f) != 1 || version != FILE_VERSION) { fclose(f); return 0; }
-    if (fread(&count? no) ... 
+    if (fread(&app->settings, sizeof app->settings, 1, f) != 1) { fclose(f); return 0; }
+    fclose(f);
+    return 1;
+}
+
+int storage_save_all(App *app)
+{
+    int ok = storage_save_tasks(app);
+    ok &= storage_save_history(app);
+    ok &= storage_save_settings(app);
+    return ok;
+}
+
+int storage_load(App *app)
+{
+    if (!ensure_dir(app->data_dir)) {
+        snprintf(app->status_msg, sizeof app->status_msg,
+                 "Data directory is not usable; records will not persist.");
+        return 0;
+    }
+    char path[512];
+    storage_path(app, "tasks.dat", path, sizeof path);
+    app->loaded_tasks = load_tasks(app, path);
+    storage_path(app, "history.dat", path, sizeof path);
+    load_history(app, path);
+    storage_path(app, "settings.dat", path, sizeof path);
+    load_settings(app, path);
+
+    /* First run / empty dataset: start with no tasks and no history. */
+    if (app->loaded_tasks == 0) {
+        app->next_id = 1;
+        history_free(&app->history);
+        app->history.items = NULL;
+        app->history.count = app->history.cap = 0;
+        storage_save_all(app);
+    }
+    app_recalculate(app);
+    return 1;
+}
