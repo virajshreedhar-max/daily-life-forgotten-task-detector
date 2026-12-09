@@ -29,11 +29,11 @@
     <form id="login-form" class="auth-form">
       <div class="field">
         <label for="login-user">Username</label>
-        <input id="login-user" name="username" value="student" autocomplete="username" spellcheck="false" required />
+        <input id="login-user" name="username" autocomplete="username" spellcheck="false" required />
       </div>
       <div class="field">
         <label for="login-pass">Password</label>
-        <input id="login-pass" name="password" type="password" value="task123" autocomplete="current-password" required />
+        <input id="login-pass" name="password" type="password" autocomplete="current-password" required />
       </div>
       <p class="auth-error" id="login-error" hidden></p>
       <button class="btn btn-primary btn-block" type="submit" id="login-btn">Sign in</button>
@@ -105,10 +105,10 @@
 
     <div class="sidebar-foot">
       <div class="profile">
-        <span class="avatar" id="side-avatar">AS</span>
+        <span class="avatar" id="side-avatar">U</span>
         <div class="profile-text">
-          <strong id="side-name">Aarav Sharma</strong>
-          <span id="side-role">MCA Student</span>
+          <strong id="side-name">User</strong>
+          <span id="side-role">Local account</span>
         </div>
       </div>
       <div class="side-meta">
@@ -140,15 +140,15 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 19a2 2 0 0 0 3 0"/></svg>
           <span class="badge" id="bell-badge" hidden>0</span>
         </button>
-        <button class="profile-btn" id="profile-btn" aria-label="Account menu">
-          <span class="avatar" id="top-avatar">AS</span>
-          <span class="profile-name" id="top-name">Aarav Sharma</span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>
+        <button class="icon-btn" id="profile-btn" aria-label="Account menu">
+          <span class="avatar" id="top-avatar">U</span>
+          <span class="profile-name" id="top-name">User</span>
+          <span class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>
         </button>
         <div class="menu" id="profile-menu" hidden>
           <div class="menu-head">
-            <span class="avatar" id="menu-avatar">AS</span>
-            <div><strong id="menu-name">Aarav Sharma</strong><span id="menu-role">MCA Student</span></div>
+            <span class="avatar" id="menu-avatar">U</span>
+            <div><strong id="menu-name">User</strong><span id="menu-role">Local account</span></div>
           </div>
           <button class="menu-item" data-menu="settings">Account settings</button>
           <button class="menu-item" data-menu="logout">Log out</button>

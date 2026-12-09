@@ -14,7 +14,7 @@ FROM debian:bookworm-slim
 WORKDIR /app
 COPY --from=build /src/dfltd ./dfltd
 COPY frontend ./frontend
-COPY data ./data
+RUN mkdir -p /app/data
 
 ENV PORT=8080
 EXPOSE 8080
