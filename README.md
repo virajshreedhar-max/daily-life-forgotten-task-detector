@@ -8,7 +8,15 @@ The user interface is HTML/CSS/JavaScript running in the browser, served by a sm
 that lives on your machine. Every calculation — priority, pattern detection, reports, CSV export —
 happens in the C backend. The browser is only a view.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/dashboard.webp)
+
+### Live demo
+
+**<https://dlftd-live-demo-in80sy.freebuff.site>** — sign in with `student` / `task123`.
+
+The demo runs the same interface in the browser with the sample dataset. A small JavaScript
+layer (`deploy/demo-api.js`) answers the API calls and saves changes in the browser, because a
+static host cannot start the C server. The real application is the C binary described below.
 
 ---
 
@@ -283,6 +291,12 @@ The backend is a single C binary that speaks HTTP itself. That means hosting nee
 that runs a **long-lived process** — a container or a VPS. It cannot run on static or
 serverless hosts (Vercel, Netlify, GitHub Pages, Cloudflare Pages): they either serve files
 only or run short-lived functions, and none of them can execute a C socket server.
+
+A static preview of the interface is deployed at
+<https://dlftd-live-demo-in80sy.freebuff.site>. It is the frontend plus `deploy/demo-api.js`,
+a browser-side copy of the JSON API that works on the sample dataset and keeps edits in
+`localStorage`. It shows the interface and the sample numbers, but the real C engines are not
+running there. To try the real engines, build and run the binary below.
 
 A `Dockerfile` is included, so any container host works out of the box:
 
